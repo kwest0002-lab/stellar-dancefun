@@ -1,6 +1,6 @@
 # Multi-Stream Aggregation and Ledger Throughput Analytics
 
-Streaming analytics pipelines often summarize raw Soroban contract events and ledger activity into time-bounded rollups—measuring event throughput per contract, active callers, or resource fee expenditure. `stellar-prism` provides `prism aggregate` for windowed contract-event rollups alongside `prism fee-stats` and `prism transactions` for ledger-wide throughput and fee analytics.
+Streaming analytics pipelines often summarize raw Soroban contract events and ledger activity into time-bounded rollups—measuring event throughput per contract, active callers, or resource fee expenditure. `stellar-dancefun` provides `prism aggregate` for windowed contract-event rollups alongside `prism fee-stats` and `prism transactions` for ledger-wide throughput and fee analytics.
 
 For implementation details, see [`internal/cli/aggregate.go`](../../internal/cli/aggregate.go) and [`pkg/stream/aggregate.go`](../../pkg/stream/aggregate.go).
 

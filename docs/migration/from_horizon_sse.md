@@ -1,14 +1,14 @@
-# Migrating from Horizon SSE to Soroban RPC with `stellar-prism`
+# Migrating from Horizon SSE to Soroban RPC with `stellar-dancefun`
 
 Many Stellar indexers and backend services were built around Horizon's Server-Sent Events (SSE) endpoints (`/ledgers`, `/transactions`, `/payments`, `/operations`). As Stellar workloads shift to Soroban smart contracts, contract events, footprints, and state mutations are served by **Soroban RPC** rather than Horizon SSE.
 
-This guide compares Horizon SSE with `stellar-prism`, shows side-by-side replacements for common `EventSource` listeners, and explains how to bridge classic Horizon streams when migrating incrementally.
+This guide compares Horizon SSE with `stellar-dancefun`, shows side-by-side replacements for common `EventSource` listeners, and explains how to bridge classic Horizon streams when migrating incrementally.
 
 ---
 
 ## Feature Comparison Matrix
 
-| Capability | Horizon SSE (`/ledgers`, `/transactions`, `/payments`) | `stellar-prism` (Soroban RPC) |
+| Capability | Horizon SSE (`/ledgers`, `/transactions`, `/payments`) | `stellar-dancefun` (Soroban RPC) |
 |---|---|---|
 | **Transport & delivery model** | Server-pushed HTTP `text/event-stream` (`EventSource`). | Managed cursor polling (`stream.Tailer`) with fixed (`--poll`) or self-tuning (`--adaptive`, 1s–30s) intervals and retry without cursor advancement. |
 | **Smart contract event support** | None — Horizon does not stream decoded Soroban contract events. | Native `prism events` with server-side `--contract` and `--topic` filters, client-side `--topic-pattern` / `--filter-expr`, and `stellar-xdr-lens` decoding. |
@@ -20,7 +20,7 @@ This guide compares Horizon SSE with `stellar-prism`, shows side-by-side replace
 
 ### Endpoint Mapping
 
-| Horizon SSE Endpoint | `stellar-prism` Replacement |
+| Horizon SSE Endpoint | `stellar-dancefun` Replacement |
 |---|---|
 | `GET /ledgers?cursor=now` | `prism ledgers --follow --json` |
 | `GET /transactions?cursor=now` | `prism transactions --follow --json` |
@@ -141,7 +141,7 @@ prism trades --pair XLM/USDC --follow --json
 
 ## Bridging Legacy Horizon Streams (`HorizonSSESource`)
 
-During a phased migration—or when your pipeline still needs classic Horizon SSE endpoints alongside Soroban RPC—`stellar-prism` provides a built-in library source [`HorizonSSESource`](../../pkg/stream/horizon_sse.go) in package `stream`:
+During a phased migration—or when your pipeline still needs classic Horizon SSE endpoints alongside Soroban RPC—`stellar-dancefun` provides a built-in library source [`HorizonSSESource`](../../pkg/stream/horizon_sse.go) in package `stream`:
 
 - Implements `stream.Source` (`Name() == "horizon-sse"`) and `stream.Rewinder` (`Rewind(ledger)`).
 - Connects to a Horizon SSE stream using `SSEDecoder`, parses `ledger-sequence` cursors (`CursorLedger`), and normalizes incoming events into `stream.Record` (`KindTransaction`) so they plug into `stream.Tailer` and every `pkg/sink` implementation (NDJSON, Kafka, TimescaleDB, Parquet, webhooks).
@@ -159,9 +159,9 @@ import (
 	"os"
 	"time"
 
-	"github.com/stellar-optics/stellar-prism/pkg/rpc"
-	"github.com/stellar-optics/stellar-prism/pkg/sink"
-	"github.com/stellar-optics/stellar-prism/pkg/stream"
+	"github.com/stellar-optics/stellar-dancefun/pkg/rpc"
+	"github.com/stellar-optics/stellar-dancefun/pkg/sink"
+	"github.com/stellar-optics/stellar-dancefun/pkg/stream"
 )
 
 func main() {

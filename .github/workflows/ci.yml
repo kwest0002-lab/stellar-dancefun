@@ -16,11 +16,42 @@ permissions:
 
 env:
   GO_VERSION: "1.26"
+  NODE_VERSION: "22"
 
 jobs:
-  build:
-    name: Build and vet
+  frontend:
+    name: Frontend build, typecheck, and lint
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        run: npm run build
+
+  build:
+    name: Backend build and vet
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
     steps:
       - uses: actions/checkout@v7
 
@@ -28,6 +59,7 @@ jobs:
         with:
           go-version: ${{ env.GO_VERSION }}
           cache: true
+          cache-dependency-path: backend/go.sum
 
       - name: Verify go.mod is tidy
         run: |
@@ -51,7 +83,7 @@ jobs:
         run: go vet ./...
 
   lint:
-    name: Lint
+    name: Backend lint
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -60,16 +92,21 @@ jobs:
         with:
           go-version: ${{ env.GO_VERSION }}
           cache: true
+          cache-dependency-path: backend/go.sum
 
       # v7+ is required: .golangci.yml uses the golangci-lint v2 config schema,
       # which older versions of the action cannot parse.
       - uses: golangci/golangci-lint-action@v9
         with:
           version: latest
+          working-directory: backend
 
   test:
-    name: Test
+    name: Backend test
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
     steps:
       - uses: actions/checkout@v7
 
@@ -77,6 +114,7 @@ jobs:
         with:
           go-version: ${{ env.GO_VERSION }}
           cache: true
+          cache-dependency-path: backend/go.sum
 
       - name: Test with race detector and coverage
         run: |
@@ -99,13 +137,16 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: coverage
-          path: coverage.out
+          path: backend/coverage.out
           if-no-files-found: error
 
   fuzz:
     name: Topic pattern fuzzing
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: backend
     steps:
       - uses: actions/checkout@v7
 
@@ -113,6 +154,7 @@ jobs:
         with:
           go-version: ${{ env.GO_VERSION }}
           cache: true
+          cache-dependency-path: backend/go.sum
 
       - name: Fuzz topic pattern parser and matcher
         run: go test -fuzz=FuzzTopicPattern -fuzztime=10s ./pkg/stream
@@ -120,6 +162,9 @@ jobs:
   cli:
     name: CLI smoke test
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
     steps:
       - uses: actions/checkout@v7
 
@@ -127,6 +172,7 @@ jobs:
         with:
           go-version: ${{ env.GO_VERSION }}
           cache: true
+          cache-dependency-path: backend/go.sum
 
       # Exercises the built binary the way a user would. Everything here is
       # offline: no RPC endpoint is contacted, so CI cannot be broken by a

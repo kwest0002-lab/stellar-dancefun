@@ -285,8 +285,8 @@ import (
 	"os/signal"
 	"time"
 
-	"github.com/stellar-optics/stellar-prism/pkg/rpc"
-	"github.com/stellar-optics/stellar-prism/pkg/stream"
+	"github.com/stellar-optics/stellar-dancefun/pkg/rpc"
+	"github.com/stellar-optics/stellar-dancefun/pkg/stream"
 )
 
 // FeeAdvisor turns a stream of per-ledger fee stats into a recommended
@@ -385,7 +385,7 @@ func main() {
 ```
 
 Run it with `go run .` in a module that requires
-`github.com/stellar-optics/stellar-prism`. A wallet would keep one advisor
+`github.com/stellar-optics/stellar-dancefun`. A wallet would keep one advisor
 alive in a background goroutine, guarding it with a mutex, and call
 `TotalFee(advisor.Recommend(90), len(ops), simulatedResourceFee)` when it
 builds a transaction.

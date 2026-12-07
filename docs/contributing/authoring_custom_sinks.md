@@ -177,7 +177,7 @@ The code below was compiled and tested against prism `main` with
 ```console
 mkdir prism-redis && cd prism-redis
 go mod init example.com/prism-redis
-go get github.com/stellar-optics/stellar-prism@main   # v0.1.0 predates sink.MarshalRecord and sink.MultiSink
+go get github.com/stellar-optics/stellar-dancefun@main   # v0.1.0 predates sink.MarshalRecord and sink.MultiSink
 go get github.com/redis/go-redis/v9
 go get github.com/alicebob/miniredis/v2   # tests only
 mkdir -p redissink cmd/prism-redis
@@ -213,8 +213,8 @@ import (
 
 	"github.com/redis/go-redis/v9"
 
-	"github.com/stellar-optics/stellar-prism/pkg/sink"
-	"github.com/stellar-optics/stellar-prism/pkg/stream"
+	"github.com/stellar-optics/stellar-dancefun/pkg/sink"
+	"github.com/stellar-optics/stellar-dancefun/pkg/stream"
 )
 
 // ErrClosed is returned by Emit and Flush after Close.
@@ -532,7 +532,7 @@ import (
 	"github.com/alicebob/miniredis/v2"
 	"github.com/redis/go-redis/v9"
 
-	"github.com/stellar-optics/stellar-prism/pkg/stream"
+	"github.com/stellar-optics/stellar-dancefun/pkg/stream"
 )
 
 func record(i int) stream.Record {
@@ -698,9 +698,9 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/stellar-optics/stellar-prism/pkg/rpc"
-	"github.com/stellar-optics/stellar-prism/pkg/sink"
-	"github.com/stellar-optics/stellar-prism/pkg/stream"
+	"github.com/stellar-optics/stellar-dancefun/pkg/rpc"
+	"github.com/stellar-optics/stellar-dancefun/pkg/sink"
+	"github.com/stellar-optics/stellar-dancefun/pkg/stream"
 
 	"example.com/prism-redis/redissink"
 )
@@ -777,7 +777,7 @@ Points to note:
   be read. Exiting 2 matches the CLI's convention. See
   [the troubleshooting guide](../troubleshooting/streaming_gaps_and_lag.md).
 - **Resuming.** To resume across restarts, set `stream.Options.State` or
-  `Options.Store` (see the [API reference](https://pkg.go.dev/github.com/stellar-optics/stellar-prism/pkg/stream)).
+  `Options.Store` (see the [API reference](https://pkg.go.dev/github.com/stellar-optics/stellar-dancefun/pkg/stream)).
   Without them, a restart starts at the current head.
 
 ### Step 5: run it

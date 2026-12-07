@@ -1,7 +1,7 @@
 # Parquet and cloud object storage sinks
 
 Analytics engines read columnar Parquet far faster than NDJSON, especially when
-files are partitioned by date and ledger. `stellar-prism` can write local
+files are partitioned by date and ledger. `stellar-dancefun` can write local
 Parquet part files through an embedded DuckDB instance, and can stream
 compressed NDJSON chunks directly to S3-compatible or Google Cloud Storage
 buckets.

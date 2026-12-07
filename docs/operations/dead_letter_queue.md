@@ -222,7 +222,7 @@ import (
 	"log"
 	"os"
 
-	"github.com/stellar-optics/stellar-prism/pkg/sink"
+	"github.com/stellar-optics/stellar-dancefun/pkg/sink"
 )
 
 func main() {

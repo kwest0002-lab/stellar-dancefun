@@ -1,6 +1,6 @@
 # Automated Compliance, Audit Logging, and AML Monitoring
 
-Financial institutions, regulated Stellar anchors, and compliance teams use `stellar-prism` to stream ledger activity into Anti-Money Laundering (AML) monitoring pipelines and produce immutable, tamper-evident audit trails.
+Financial institutions, regulated Stellar anchors, and compliance teams use `stellar-dancefun` to stream ledger activity into Anti-Money Laundering (AML) monitoring pipelines and produce immutable, tamper-evident audit trails.
 
 This guide covers:
 

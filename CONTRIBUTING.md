@@ -7,8 +7,8 @@ to be a one-file change.
 ## Quick start
 
 ```sh
-git clone https://github.com/stellar-optics/stellar-prism
-cd stellar-prism
+git clone https://github.com/stellar-optics/stellar-dancefun
+cd stellar-dancefun
 go build ./...
 go test ./...
 ```

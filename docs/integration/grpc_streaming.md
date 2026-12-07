@@ -54,7 +54,7 @@ syntax = "proto3";
 
 package prism.v1;
 
-option go_package = "github.com/stellar-optics/stellar-prism/proto;prismpb";
+option go_package = "github.com/stellar-optics/stellar-dancefun/proto;prismpb";
 
 service PrismStream {
   rpc StreamEvents(EventRequest)   returns (stream EventResponse);
@@ -205,7 +205,7 @@ project, or reference the repository directly.
 
 | Language | Generator |
 |---|---|
-| Go | Import `github.com/stellar-optics/stellar-prism/proto` (stubs are checked in), or run `protoc --go_out=. --go-grpc_out=. prism.proto` |
+| Go | Import `github.com/stellar-optics/stellar-dancefun/proto` (stubs are checked in), or run `protoc --go_out=. --go-grpc_out=. prism.proto` |
 | Python | `python -m grpc_tools.protoc -I. --python_out=. --grpc_python_out=. prism.proto` |
 | Rust | `tonic-build` in `build.rs` |
 | Java/Kotlin | `protoc-gen-grpc-java` / the `com.google.protobuf` Gradle plugin |
@@ -238,7 +238,7 @@ import (
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
 
-	prismpb "github.com/stellar-optics/stellar-prism/proto"
+	prismpb "github.com/stellar-optics/stellar-dancefun/proto"
 )
 
 // eventRecord is the subset of record_json this client uses. Unknown fields
@@ -322,7 +322,7 @@ module example.com/prism-grpc-client
 go 1.24
 
 require (
-	github.com/stellar-optics/stellar-prism v0.1.0 // or a commit pseudo-version
+	github.com/stellar-optics/stellar-dancefun v0.1.0 // or a commit pseudo-version
 	google.golang.org/grpc v1.75.0
 )
 ```
@@ -348,7 +348,7 @@ Install the dependencies and generate the stubs:
 ```sh
 python -m venv .venv && . .venv/bin/activate
 pip install grpcio grpcio-tools
-curl -LO https://raw.githubusercontent.com/stellar-optics/stellar-prism/main/proto/prism.proto
+curl -LO https://raw.githubusercontent.com/stellar-optics/stellar-dancefun/main/proto/prism.proto
 mkdir -p proto && mv prism.proto proto/
 python -m grpc_tools.protoc -I. --python_out=. --grpc_python_out=. proto/prism.proto
 # produces proto/prism_pb2.py and proto/prism_pb2_grpc.py

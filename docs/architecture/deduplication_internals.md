@@ -1,6 +1,6 @@
 # Event Deduplication and Ring-Buffer Cache Sizing
 
-`stellar-prism` suppresses duplicate event deliveries across Soroban RPC re-polls, transient network retries, and multi-endpoint failovers without letting heap memory grow with stream duration or contract traffic.
+`stellar-dancefun` suppresses duplicate event deliveries across Soroban RPC re-polls, transient network retries, and multi-endpoint failovers without letting heap memory grow with stream duration or contract traffic.
 
 This guide explains the two-tier deduplication design, how event keys and content hashes are computed in [`pkg/stream/dedup.go`](../../pkg/stream/dedup.go), exact memory-sizing formulas for `--dedup-window`, and how to choose window sizes under Stellar's finality model.
 
@@ -8,7 +8,7 @@ This guide explains the two-tier deduplication design, how event keys and conten
 
 ## Architecture Overview
 
-Deduplication in `stellar-prism` operates at two complementary layers:
+Deduplication in `stellar-dancefun` operates at two complementary layers:
 
 1. **Tailer high-water mark ([`pkg/stream/tail.go`](../../pkg/stream/tail.go))**: Always active. Every `stream.Record` carries a fixed-width, zero-padded `ID` (for Soroban RPC events, `<toid>-<eventIndex>`, e.g., `0017037362169118720-0000000000`). The tailer keeps the highest emitted `lastID` and suppresses any incoming record with `r.ID <= t.lastID` in $O(1)$ memory, counting it under `Stats.Duplicates`.
 2. **Sink-seam ring buffer ([`pkg/stream/dedup.go`](../../pkg/stream/dedup.go))**: Enabled by default with `--dedup-window 10000` on `prism events` (disabled when set to `0`). `stream.DedupSink` wraps the output sink and retains the last `N` seen event keys in a bounded ring buffer backed by an $O(1)$ lookup set.
@@ -179,7 +179,7 @@ For high-throughput streams needing coverage across 10,000+ ledgers, note how `1
 
 Stellar uses the **Stellar Consensus Protocol (SCP)**, which provides **deterministic single-ledger finality**: once a ledger closes, it is final and cannot undergo probabilistic chain reorganizations (unlike proof-of-work or longest-chain networks).
 
-As a result, `stellar-prism` does not need a deep "re-org rollback buffer" to undo orphaned blocks. Instead, duplicate event deliveries arise from transport and RPC topology effects:
+As a result, `stellar-dancefun` does not need a deep "re-org rollback buffer" to undo orphaned blocks. Instead, duplicate event deliveries arise from transport and RPC topology effects:
 
 1. **Mid-pagination HTTP retries and reconnects:** A dropped connection forces `Tailer` to re-poll with its unchanged cursor. `Tailer.lastID` catches ordered ID replays automatically; `DedupSink` adds protection when custom/ID-less sources or overlapping responses are involved.
 2. **Multi-endpoint RPC failover (`stream.Pool`):** If the primary RPC node errors or stalls and `stream.Pool` switches to a secondary RPC node, the secondary node may be a few ledgers behind or serve slightly different boundary pages around the failover point.

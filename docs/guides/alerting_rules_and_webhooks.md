@@ -1,6 +1,6 @@
 # Alerting Rules, Telegram, and PagerDuty Integrations
 
-`stellar-prism` provides real-time alerting on Stellar and Soroban contract events using rule-based expression evaluation and direct dispatcher integrations with **Telegram** and **PagerDuty**.
+`stellar-dancefun` provides real-time alerting on Stellar and Soroban contract events using rule-based expression evaluation and direct dispatcher integrations with **Telegram** and **PagerDuty**.
 
 ---
 

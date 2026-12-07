@@ -1,6 +1,6 @@
 # Local Development and Testing with Soroban Quickstart
 
-This guide explains how to run a local standalone Stellar network with `stellar/quickstart:testing`, deploy and invoke a sample Soroban contract using `stellar-cli`, and stream live contract events with `stellar-prism`.
+This guide explains how to run a local standalone Stellar network with `stellar/quickstart:testing`, deploy and invoke a sample Soroban contract using `stellar-cli`, and stream live contract events with `stellar-dancefun`.
 
 ---
 
@@ -104,7 +104,7 @@ echo "$CONTRACT_ID"
 
 ---
 
-## 3. Tail Local Events with `stellar-prism`
+## 3. Tail Local Events with `stellar-dancefun`
 
 Start `prism events` pointing at the local Quickstart RPC endpoint. Pass `--network standalone` so `prism` validates the RPC's network passphrase (`"Standalone Network ; February 2017"`) via `getNetwork`:
 

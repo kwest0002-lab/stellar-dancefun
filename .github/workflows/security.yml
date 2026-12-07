@@ -34,9 +34,13 @@ jobs:
     name: Govulncheck (Go Vulnerability & Malware Database)
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
       - name: Run govulncheck
         uses: golang/govulncheck-action@v1
         with:
           go-version-input: "stable"
           check-latest: true
+          work-dir: backend
           go-package: ./...

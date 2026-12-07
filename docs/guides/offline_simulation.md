@@ -200,4 +200,4 @@ echo "Preflight OK: instructions=$(echo "$sim_json" | jq .instructions) minResou
 
 ### 3. Offline Deterministic Suite Without Network Calls
 
-Inside Go tests for `stellar-prism` itself, `internal/fakerpc` and `pkg/prismtest` provide `SetSimulations(...)` to exercise `prism simulate` end-to-end with zero network access (see `TestSimulateCommandNDJSON` in `internal/cli/new_features_test.go` and `TestSimulationSourceEmitsResourceEstimate` in `pkg/stream/new_features_test.go`).
+Inside Go tests for `stellar-dancefun` itself, `internal/fakerpc` and `pkg/prismtest` provide `SetSimulations(...)` to exercise `prism simulate` end-to-end with zero network access (see `TestSimulateCommandNDJSON` in `internal/cli/new_features_test.go` and `TestSimulationSourceEmitsResourceEstimate` in `pkg/stream/new_features_test.go`).

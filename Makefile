@@ -1,23 +1,48 @@
-test:
-	go test -v -race ./...
+.PHONY: build test test-e2e bench lint fmt \
+	backend-build backend-test backend-test-e2e backend-bench backend-lint backend-fmt \
+	frontend-install frontend-dev frontend-build frontend-lint frontend-typecheck
 
-# End-to-end suite against a real network. Starts a local Stellar Quickstart
-# container, streams from it, and removes it again. Opt-in because it needs
-# Docker and the network, while `make test` stays offline and deterministic.
-test-e2e:
-	PRISM_E2E=1 go test -tags e2e -race -count=1 ./internal/cli -run TestE2E -v
+# Combined targets
+build: backend-build frontend-build
+test: backend-test frontend-typecheck
+lint: backend-lint frontend-lint
+fmt: backend-fmt
 
-# Run the streaming benchmark suite. Each iteration processes 50,000 events
-# through a fixed offline corpus; see docs/architecture.md for the metrics.
-bench:
-	go test -run '^$' -bench 'FiftyThousandEvents' -benchmem ./pkg/stream
+# Backend (Go)
+backend-build:
+	$(MAKE) -C backend build
 
-lint:
-	golangci-lint run
+backend-test:
+	$(MAKE) -C backend test
 
-fmt:
-	go fmt ./...
+backend-test-e2e:
+	$(MAKE) -C backend test-e2e
 
-build:
-	go build ./...
+backend-bench:
+	$(MAKE) -C backend bench
 
+backend-lint:
+	$(MAKE) -C backend lint
+
+backend-fmt:
+	$(MAKE) -C backend fmt
+
+# Frontend (Next.js)
+frontend-install:
+	cd frontend && npm ci
+
+frontend-dev:
+	cd frontend && npm run dev
+
+frontend-build:
+	cd frontend && npm run build
+
+frontend-lint:
+	cd frontend && npm run lint
+
+frontend-typecheck:
+	cd frontend && npm run typecheck
+
+# Legacy aliases
+test-e2e: backend-test-e2e
+bench: backend-bench

@@ -140,7 +140,7 @@ edited header from making prism spend minutes deriving a key.
 
 ```sh
 aws kms create-key \
-  --description "stellar-prism state file encryption" \
+  --description "stellar-dancefun state file encryption" \
   --key-spec SYMMETRIC_DEFAULT --key-usage ENCRYPT_DECRYPT
 aws kms create-alias --alias-name alias/prism-state --target-key-id <KeyId>
 ```

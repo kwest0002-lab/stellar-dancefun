@@ -1,6 +1,6 @@
 # Rotating File Sink, Syslog, and Log Management
 
-Long-running `stellar-prism` streams produce continuous NDJSON, CSV/TSV, or human-readable output. Without active rotation or forwarding to a system log daemon, flat output files eventually exhaust disk space.
+Long-running `stellar-dancefun` streams produce continuous NDJSON, CSV/TSV, or human-readable output. Without active rotation or forwarding to a system log daemon, flat output files eventually exhaust disk space.
 
 This guide covers:
 
@@ -166,7 +166,7 @@ When running `prism` as a daemon, pair `--state-file` + `--resume` with `--drain
 ```ini
 # /etc/systemd/system/prism.service
 [Unit]
-Description=stellar-prism Soroban event streamer
+Description=stellar-dancefun Soroban event streamer
 After=network-online.target
 Wants=network-online.target
 
