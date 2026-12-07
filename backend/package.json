@@ -22,7 +22,7 @@
     "node": ">=20.0.0"
   },
   "dependencies": {
-    "@stellar/stellar-sdk": "^13.1.0",
+    "@stellar/stellar-sdk": "^17.5.0",
     "cors": "^2.8.5",
     "express": "^5.1.0",
     "zod": "^3.24.2"
