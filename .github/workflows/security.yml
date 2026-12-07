@@ -1,4 +1,4 @@
-name: Security & Malware Scan
+name: Security & Dependency Scan
 
 on:
   push:
@@ -17,30 +17,31 @@ permissions:
 
 jobs:
   dependency-review:
-    name: Dependency Review (Malware & Supply Chain)
+    name: Dependency Review (Supply Chain)
     runs-on: ubuntu-latest
     if: github.event_name == 'pull_request'
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
+      - uses: actions/checkout@v4
 
-      - name: Dependency Review
-        uses: actions/dependency-review-action@v5
+      - uses: actions/dependency-review-action@v4
         with:
           fail-on-severity: moderate
           warn-only: false
 
-  govulncheck:
-    name: Govulncheck (Go Vulnerability & Malware Database)
+  npm-audit:
+    name: npm audit (Backend & Frontend)
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
+      - uses: actions/checkout@v4
 
-      - name: Run govulncheck
-        uses: golang/govulncheck-action@v1
+      - uses: actions/setup-node@v4
         with:
-          go-version-input: "stable"
-          check-latest: true
-          work-dir: backend
-          go-package: ./...
+          node-version: "22"
+
+      - name: Audit backend
+        working-directory: backend
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Audit frontend
+        working-directory: frontend
+        run: npm audit --omit=dev --audit-level=high

@@ -100,12 +100,12 @@ export default function HomePage() {
           Monorepo Architecture
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-slate-300">
-          This repository is split into two independent surfaces: the Go
-          streaming CLI &amp; engine in{" "}
+          This repository is a unified full-stack TypeScript monorepo: the
+          Node.js Stellar API, Horizon trade streaming engine, and CLI live in{" "}
           <code className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-xs text-sky-300">
             backend/
           </code>{" "}
-          and this Next.js App Router application in{" "}
+          and this Next.js App Router application lives in{" "}
           <code className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-xs text-sky-300">
             frontend/
           </code>

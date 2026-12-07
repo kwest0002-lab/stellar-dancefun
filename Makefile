@@ -1,33 +1,34 @@
-.PHONY: build test test-e2e bench lint fmt \
-	backend-build backend-test backend-test-e2e backend-bench backend-lint backend-fmt \
+.PHONY: install build test lint typecheck \
+	backend-install backend-dev backend-build backend-test backend-lint backend-typecheck \
 	frontend-install frontend-dev frontend-build frontend-lint frontend-typecheck
 
 # Combined targets
+install: backend-install frontend-install
 build: backend-build frontend-build
 test: backend-test frontend-typecheck
 lint: backend-lint frontend-lint
-fmt: backend-fmt
+typecheck: backend-typecheck frontend-typecheck
 
-# Backend (Go)
+# Backend (TypeScript / Node.js)
+backend-install:
+	cd backend && npm ci
+
+backend-dev:
+	cd backend && npm run dev
+
 backend-build:
-	$(MAKE) -C backend build
+	cd backend && npm run build
 
 backend-test:
-	$(MAKE) -C backend test
-
-backend-test-e2e:
-	$(MAKE) -C backend test-e2e
-
-backend-bench:
-	$(MAKE) -C backend bench
+	cd backend && npm test
 
 backend-lint:
-	$(MAKE) -C backend lint
+	cd backend && npm run lint
 
-backend-fmt:
-	$(MAKE) -C backend fmt
+backend-typecheck:
+	cd backend && npm run typecheck
 
-# Frontend (Next.js)
+# Frontend (Next.js / TypeScript)
 frontend-install:
 	cd frontend && npm ci
 
@@ -42,7 +43,3 @@ frontend-lint:
 
 frontend-typecheck:
 	cd frontend && npm run typecheck
-
-# Legacy aliases
-test-e2e: backend-test-e2e
-bench: backend-bench

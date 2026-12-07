@@ -1,18 +1,20 @@
-/prism
-backend/prism
-/dist/
-backend/dist/
-*.exe
-coverage.out
-coverage.html
 .DS_Store
 .idea/
 .vscode/
+coverage/
+*.log
 
-# Frontend (Next.js)
+# Backend (Node.js / TypeScript)
+backend/node_modules/
+backend/dist/
+backend/.env
+backend/.env*.local
+
+# Frontend (Next.js / TypeScript)
 frontend/node_modules/
 frontend/.next/
 frontend/out/
 frontend/next-env.d.ts
 frontend/*.tsbuildinfo
+frontend/.env
 frontend/.env*.local
